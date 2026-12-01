@@ -2,10 +2,10 @@ import logging
 
 from fastapi import APIRouter, HTTPException, Request, Response
 
-from ..models.model import BodyPartCreateRequest, BodyPartUpdateRequest
-from ..services.common import generate_unique_id
-from ..services.config import admin_supabase
-from ..services.session import get_authenticated_user
+from models.model import BodyPartCreateRequest, BodyPartUpdateRequest
+from services.common import generate_unique_id
+from services.config import admin_supabase
+from services.session import get_authenticated_user
 
 router = APIRouter()
 logger = logging.getLogger(__name__)

@@ -1,10 +1,10 @@
 from fastapi import APIRouter
-from ..models.model import SignupRequest
+from models.model import SignupRequest
 from fastapi import HTTPException
-from ..services.activity_type_defaults import create_default_activity_types
-from ..services.body_part_defaults import create_default_body_parts
-from ..services.config import admin_supabase
-from ..services.muscle_group_defaults import create_default_muscle_groups
+from services.activity_type_defaults import create_default_activity_types
+from services.body_part_defaults import create_default_body_parts
+from services.config import admin_supabase
+from services.muscle_group_defaults import create_default_muscle_groups
 
 router=APIRouter()
 

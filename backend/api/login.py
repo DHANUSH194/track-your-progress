@@ -1,9 +1,9 @@
 import logging
 
 from fastapi import APIRouter, HTTPException, Request, Response
-from ..models.model import LoginRequest
-from ..services.config import admin_supabase, create_auth_client
-from ..services.session import set_session_cookies
+from models.model import LoginRequest
+from services.config import admin_supabase, create_auth_client
+from services.session import set_session_cookies
 
 router=APIRouter()
 logger = logging.getLogger(__name__)

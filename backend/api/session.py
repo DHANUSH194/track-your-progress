@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Request, Response
 
-from ..services.session import clear_session_cookies, get_authenticated_user
+from services.session import clear_session_cookies, get_authenticated_user
 
 router = APIRouter()
 

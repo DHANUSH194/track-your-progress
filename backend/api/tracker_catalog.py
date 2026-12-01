@@ -2,8 +2,8 @@ import logging
 
 from fastapi import APIRouter, HTTPException, Request, Response
 
-from ..services.config import admin_supabase
-from ..services.session import get_authenticated_user
+from services.config import admin_supabase
+from services.session import get_authenticated_user
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
