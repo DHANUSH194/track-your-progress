@@ -25,6 +25,7 @@ CORS_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+PASSWORD_RESET_REDIRECT_URL = os.getenv("PASSWORD_RESET_REDIRECT_URL", "").strip()
 
 if SESSION_TTL_SECONDS <= 0:
     raise RuntimeError("SESSION_TTL_SECONDS must be greater than zero.")

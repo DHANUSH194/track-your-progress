@@ -23,6 +23,61 @@
   background: #fff;
 }
 
+.password-recovery-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: #f7f8f4;
+}
+
+.password-recovery-card {
+  display: flex;
+  width: min(100%, 440px);
+  flex-direction: column;
+  padding: 36px;
+  border: 1px solid #e8ebe4;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.password-recovery-card .brand {
+  margin-bottom: 44px;
+}
+
+.password-recovery-card h1 {
+  margin: 0;
+  color: #202a21;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(30px, 5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+}
+
+.password-recovery-card .form-intro {
+  margin: 12px 0 28px;
+}
+
+.password-recovery-card .submit-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.password-recovery-card .signin-note {
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .password-recovery-shell {
+    padding: 16px;
+  }
+
+  .password-recovery-card {
+    padding: 28px 22px;
+  }
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -164,6 +219,24 @@
 
 .password-toggle:hover {
   color: #345b26;
+}
+
+.forgot-password-link {
+  align-self: flex-end;
+  margin-top: 9px;
+  padding: 0;
+  border: 0;
+  color: #304b29;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.forgot-password-link:hover {
+  color: #547a3c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .password-hint {
@@ -625,6 +698,10 @@
   padding: 0 clamp(22px, 7vw, 110px);
   border-bottom: 1px solid #e8ebe4;
   background: #ffffffd9;
+}
+
+.dashboard-header .brand {
+  align-self: center;
 }
 
 .account-menu {

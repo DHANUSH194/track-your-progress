@@ -16,6 +16,11 @@ function LoginPage({ onLogin, onSignUp }: LoginPageProps) {
   const [showPassword, setShowPassword] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [feedback, setFeedback] = useState('')
+  const [isForgotPassword, setIsForgotPassword] = useState(false)
+  const [resetEmail, setResetEmail] = useState('')
+  const [isResetSubmitting, setIsResetSubmitting] = useState(false)
+  const [resetFeedback, setResetFeedback] = useState('')
+  const [resetRequestSent, setResetRequestSent] = useState(false)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -51,6 +56,43 @@ function LoginPage({ onLogin, onSignUp }: LoginPageProps) {
     }
   }
 
+  async function handlePasswordResetRequest(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setResetFeedback('')
+    setResetRequestSent(false)
+    setIsResetSubmitting(true)
+
+    try {
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+      const resetUrl = apiBaseUrl
+        ? `${apiBaseUrl.replace(/\/$/, '')}/forgot-password`
+        : '/api/forgot-password'
+      const response = await fetch(resetUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: resetEmail.trim() }),
+      })
+      const result = (await response.json()) as { message?: string; detail?: string }
+
+      if (!response.ok) {
+        throw new Error(result.detail || 'We could not send a reset link. Please try again.')
+      }
+
+      setResetRequestSent(true)
+      setResetFeedback(
+        result.message || 'If an account exists for that email, reset instructions will be sent.',
+      )
+    } catch (error) {
+      setResetFeedback(
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong. Please try again.',
+      )
+    } finally {
+      setIsResetSubmitting(false)
+    }
+  }
+
   return (
     <main className="signup-shell">
       <section className="signup-panel" aria-labelledby="login-title">
@@ -65,6 +107,55 @@ function LoginPage({ onLogin, onSignUp }: LoginPageProps) {
         </a>
 
         <div className="form-content">
+          {isForgotPassword ? (
+            <>
+              <div className="mobile-eyebrow">
+                <span className="eyebrow-dot" />
+                ACCOUNT RECOVERY
+              </div>
+              <h1 id="login-title">Reset your<br />password.</h1>
+              <p className="form-intro">
+                Enter the email address linked to your account and we’ll send you a reset link.
+              </p>
+
+              <form className="signup-form" onSubmit={handlePasswordResetRequest}>
+                <label htmlFor="reset-email">Email address</label>
+                <input
+                  autoComplete="email"
+                  id="reset-email"
+                  onChange={(event) => setResetEmail(event.target.value)}
+                  placeholder="you@example.com"
+                  required
+                  type="email"
+                  value={resetEmail}
+                />
+                <button className="submit-button login-submit" disabled={isResetSubmitting} type="submit">
+                  {isResetSubmitting ? 'Sending link…' : 'Send reset link'}
+                  {!isResetSubmitting && <span aria-hidden="true">→</span>}
+                </button>
+                {resetFeedback && (
+                  <p className={`form-feedback ${resetRequestSent ? 'success' : 'error'}`} role="status">
+                    {resetFeedback}
+                  </p>
+                )}
+              </form>
+
+              <p className="signin-note">
+                Remembered your password?{' '}
+                <a
+                  href="#signin"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    setIsForgotPassword(false)
+                    setResetFeedback('')
+                  }}
+                >
+                  Back to sign in
+                </a>
+              </p>
+            </>
+          ) : (
+            <>
           <div className="mobile-eyebrow">
             <span className="eyebrow-dot" />
             YOUR STRONGER ROUTINE STARTS HERE
@@ -109,6 +200,18 @@ function LoginPage({ onLogin, onSignUp }: LoginPageProps) {
               </button>
             </div>
 
+            <button
+              className="forgot-password-link"
+              onClick={() => {
+                setIsForgotPassword(true)
+                setResetFeedback('')
+                setResetRequestSent(false)
+              }}
+              type="button"
+            >
+              Forgot password?
+            </button>
+
             <button className="submit-button login-submit" disabled={isSubmitting} type="submit">
               {isSubmitting ? 'Signing in…' : 'Sign in'}
               {!isSubmitting && <span aria-hidden="true">→</span>}
@@ -133,6 +236,8 @@ function LoginPage({ onLogin, onSignUp }: LoginPageProps) {
               Create an account
             </a>
           </p>
+            </>
+          )}
         </div>
 
         <p className="copyright">© 2026 Repwise. Progress, one rep at a time.</p>

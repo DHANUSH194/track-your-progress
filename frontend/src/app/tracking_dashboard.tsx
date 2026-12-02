@@ -1280,7 +1280,6 @@ function TrackingDashboard({ email, onLogout }: TrackingDashboardProps) {
             </div>
           )}
         </section>
-        <footer className="dashboard-footer">© 2026 Repwise <span>·</span> Progress, one rep at a time.</footer>
       </div>
 
       {managerTarget?.kind === 'bodyPart' && (

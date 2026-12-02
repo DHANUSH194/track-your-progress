@@ -4,6 +4,7 @@ from .body_parts import router as body_parts_router
 from .exercises import router as exercises_router
 from .health import router as health_router
 from .muscle_groups import router as muscle_groups_router
+from .password_recovery import router as password_recovery_router
 from .signup import router as signup_router
 from .login import router as login_router
 from .session import router as session_router
@@ -16,6 +17,7 @@ router.include_router(activity_types_router,tags=["Activity Types"])
 router.include_router(body_parts_router,tags=["Body Parts"])
 router.include_router(exercises_router,tags=["Exercises"])
 router.include_router(muscle_groups_router,tags=["Muscle Groups"])
+router.include_router(password_recovery_router,tags=["Password Recovery"])
 router.include_router(tracker_catalog_router,tags=["Tracker Catalog"])
 router.include_router(workouts_router,tags=["Workouts"])
 router.include_router(signup_router,tags=["Users"])

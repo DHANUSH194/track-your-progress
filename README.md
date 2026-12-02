@@ -1,5 +1,20 @@
 # track-your-progress
 
+## Password recovery
+
+- `POST /forgot-password` accepts `{"email": "user@example.com"}` and sends a
+  Supabase password-reset email. The response is intentionally generic so it
+  does not reveal whether the email belongs to an account.
+- `POST /reset-password` accepts the `access_token`, `refresh_token`, and a new
+  password from the recovery link. Passwords must contain at least 8 characters.
+
+Set `PASSWORD_RESET_REDIRECT_URL` on the backend to the frontend URL that will
+receive the recovery tokens, for example
+`https://track-your-progress-h2cl.vercel.app/`. Add that exact URL to Supabase
+Authentication → URL Configuration → Redirect URLs. The frontend reads the
+recovery tokens from the URL fragment, removes them from the address bar, and
+submits them to the backend to update the password.
+
 ## Activity types API
 
 `GET /tracker-catalog` returns the signed-in user's activity types, body parts,

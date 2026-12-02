@@ -1,16 +1,26 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import LoginPage from './app/login_page'
+import PasswordResetPage from './app/password_reset_page'
 import SignupPage from './app/signup_page'
 import TrackingDashboard from './app/tracking_dashboard'
 
 function App() {
-  const [page, setPage] = useState<'login' | 'signup' | 'dashboard'>('login')
+  const recoveryParams = new URLSearchParams(window.location.hash.slice(1))
+  const isPasswordRecoveryRedirect = recoveryParams.get('type') === 'recovery'
+    || recoveryParams.has('error_code')
+    || recoveryParams.has('error')
+    || recoveryParams.has('error_description')
+  const [page, setPage] = useState<'login' | 'signup' | 'dashboard' | 'reset-password'>(
+    isPasswordRecoveryRedirect ? 'reset-password' : 'login',
+  )
   const [email, setEmail] = useState('')
-  const [isCheckingSession, setIsCheckingSession] = useState(true)
+  const [isCheckingSession, setIsCheckingSession] = useState(!isPasswordRecoveryRedirect)
   const [sessionError, setSessionError] = useState('')
 
   useEffect(() => {
+    if (isPasswordRecoveryRedirect) return
+
     let active = true
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
     const sessionUrl = apiBaseUrl
@@ -46,7 +56,7 @@ function App() {
     return () => {
       active = false
     }
-  }, [])
+  }, [isPasswordRecoveryRedirect])
 
   function handleLogin(userEmail: string) {
     setEmail(userEmail)
@@ -84,6 +94,10 @@ function App() {
 
   if (page === 'signup') {
     return <SignupPage onSignIn={() => setPage('login')} />
+  }
+
+  if (page === 'reset-password') {
+    return <PasswordResetPage onBackToSignIn={() => setPage('login')} />
   }
 
   return (
