@@ -160,7 +160,6 @@ function SignupPage({ onSignIn }: SignupPageProps) {
           </p>
         </div>
 
-        <p className="copyright">© 2026 Repwise. Progress, one rep at a time.</p>
       </section>
 
       <aside className="visual-panel" aria-label="Track your training progress">
